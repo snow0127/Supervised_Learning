@@ -1,774 +1,496 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Supervised Learning — README</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #0d0f14;
-      --surface: #13161e;
-      --surface2: #1b1f2b;
-      --border: #252a38;
-      --accent: #5af0a0;
-      --accent2: #3d8bff;
-      --accent3: #ffb347;
-      --accent4: #e05cff;
-      --text: #e8eaf2;
-      --muted: #6b7394;
-      --code-bg: #0a0c11;
-    }
+<div align="center">
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--            WARM GOLD ACADEMIC BANNER                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      line-height: 1.75;
-      min-height: 100vh;
-    }
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:1a0a00,30:3d1f00,60:7c4a00,100:c8860a&height=220&section=header&text=Supervised%20Learning&fontSize=62&fontColor=ffd700&fontAlignY=45&desc=Teaching%20Machines%20from%20Labeled%20Experience&descSize=17&descColor=f5c842&descAlignY=66&animation=twinkling&stroke=c8860a&strokeWidth=1" width="100%"/>
 
-    /* ── NOISE TEXTURE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
+<br/>
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 60px 32px 100px;
-      position: relative;
-      z-index: 1;
-    }
+<!-- Gold shimmer typing animation -->
+<img src="https://readme-typing-svg.demolab.com?font=Playfair+Display&weight=700&size=26&pause=1200&color=F5C842&background=1A0A0000&center=true&vCenter=true&width=750&lines=📐+Learn+from+Labeled+Data;🎯+Predict+%7C+Classify+%7C+Regress;🏆+Algorithms+that+Generalize;✨+From+Training+to+Production" alt="Typing SVG"/>
 
-    /* ── HEADER ── */
-    .repo-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 48px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .repo-bar .sep { color: var(--border); }
-    .repo-bar a { color: var(--accent2); text-decoration: none; }
-    .repo-bar a:hover { text-decoration: underline; }
+<br/><br/>
 
-    .badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-    .badge {
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 3px;
-      font-weight: 600;
-      letter-spacing: .04em;
-      border: 1px solid;
-    }
-    .badge-green  { color: var(--accent);  border-color: var(--accent);  background: rgba(90,240,160,.07); }
-    .badge-blue   { color: var(--accent2); border-color: var(--accent2); background: rgba(61,139,255,.07); }
-    .badge-orange { color: var(--accent3); border-color: var(--accent3); background: rgba(255,179,71,.07); }
-    .badge-purple { color: var(--accent4); border-color: var(--accent4); background: rgba(224,92,255,.07); }
+<!-- Badge row — warm amber palette -->
+![Python](https://img.shields.io/badge/Python-3.10+-f5c842?style=flat-square&logo=python&logoColor=1a0a00&labelColor=3d1f00)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.3+-f5c842?style=flat-square&logo=scikitlearn&logoColor=1a0a00&labelColor=3d1f00)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-f5c842?style=flat-square&logo=tensorflow&logoColor=1a0a00&labelColor=3d1f00)
+![License](https://img.shields.io/badge/License-MIT-f5c842?style=flat-square&labelColor=3d1f00)
+![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-f5c842?style=flat-square&labelColor=3d1f00)
 
-    h1.main-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -.02em;
-      margin-bottom: 14px;
-    }
-    h1.main-title span { color: var(--accent); }
+<br/>
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 13px;
-      max-width: 560px;
-      margin-bottom: 40px;
-    }
-
-    /* ── SECTION HEADERS ── */
-    h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin: 52px 0 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    h2 .icon {
-      width: 28px; height: 28px;
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    h2 .icon.green  { background: rgba(90,240,160,.12); }
-    h2 .icon.blue   { background: rgba(61,139,255,.12); }
-    h2 .icon.orange { background: rgba(255,179,71,.12); }
-    h2 .icon.purple { background: rgba(224,92,255,.12); }
-
-    h3 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 28px 0 10px;
-      color: var(--text);
-    }
-
-    p { margin-bottom: 14px; color: #c4c8db; }
-
-    /* ── DIVIDER ── */
-    hr {
-      border: none;
-      height: 1px;
-      background: var(--border);
-      margin: 8px 0;
-    }
-
-    /* ── CALLOUT BOXES ── */
-    .callout {
-      border-left: 3px solid;
-      padding: 14px 18px;
-      border-radius: 0 8px 8px 0;
-      margin: 22px 0;
-      font-size: 13px;
-    }
-    .callout.green  { border-color: var(--accent);  background: rgba(90,240,160,.05);  }
-    .callout.blue   { border-color: var(--accent2); background: rgba(61,139,255,.05);  }
-    .callout.orange { border-color: var(--accent3); background: rgba(255,179,71,.05);  }
-    .callout.purple { border-color: var(--accent4); background: rgba(224,92,255,.05);  }
-    .callout strong { display: block; margin-bottom: 4px; }
-    .callout.green  strong { color: var(--accent); }
-    .callout.blue   strong { color: var(--accent2); }
-    .callout.orange strong { color: var(--accent3); }
-    .callout.purple strong { color: var(--accent4); }
-
-    /* ── CODE BLOCKS ── */
-    pre {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px 22px;
-      overflow-x: auto;
-      margin: 18px 0;
-      font-size: 12.5px;
-      line-height: 1.65;
-    }
-    code {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .kw   { color: #e05cff; }
-    .fn   { color: #5af0a0; }
-    .str  { color: #ffb347; }
-    .cmt  { color: #444d66; font-style: italic; }
-    .num  { color: #3d8bff; }
-    .cls  { color: #ffd27d; }
-
-    /* ── STEP CARDS ── */
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin: 22px 0;
-      position: relative;
-    }
-    .steps::before {
-      content: '';
-      position: absolute;
-      left: 19px;
-      top: 32px;
-      bottom: 32px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent4));
-      border-radius: 2px;
-    }
-    .step {
-      display: flex;
-      gap: 20px;
-      padding: 16px 0;
-      position: relative;
-    }
-    .step-num {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: var(--surface2);
-      border: 2px solid var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--accent);
-      flex-shrink: 0;
-      z-index: 1;
-    }
-    .step:nth-child(2) .step-num { border-color: var(--accent2); color: var(--accent2); }
-    .step:nth-child(3) .step-num { border-color: var(--accent3); color: var(--accent3); }
-    .step:nth-child(4) .step-num { border-color: var(--accent4); color: var(--accent4); }
-    .step:nth-child(5) .step-num { border-color: var(--accent);  color: var(--accent);  }
-    .step:nth-child(6) .step-num { border-color: var(--accent2); color: var(--accent2); }
-    .step-body { padding-top: 8px; }
-    .step-body strong { color: var(--text); font-size: 13.5px; }
-    .step-body p { margin: 4px 0 0; font-size: 12.5px; }
-
-    /* ── TYPE CARDS ── */
-    .type-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 22px 0;
-    }
-    @media (max-width: 600px) { .type-grid { grid-template-columns: 1fr; } }
-    .type-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 22px;
-      position: relative;
-      overflow: hidden;
-      transition: border-color .2s, transform .2s;
-    }
-    .type-card:hover { transform: translateY(-2px); }
-    .type-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-    }
-    .type-card.c1::before { background: var(--accent);  }
-    .type-card.c2::before { background: var(--accent2); }
-    .type-card.c3::before { background: var(--accent3); }
-    .type-card.c4::before { background: var(--accent4); }
-    .type-card:hover.c1 { border-color: var(--accent);  }
-    .type-card:hover.c2 { border-color: var(--accent2); }
-    .type-card:hover.c3 { border-color: var(--accent3); }
-    .type-card:hover.c4 { border-color: var(--accent4); }
-    .type-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .type-card.c1 .type-tag { color: var(--accent); }
-    .type-card.c2 .type-tag { color: var(--accent2); }
-    .type-card.c3 .type-tag { color: var(--accent3); }
-    .type-card.c4 .type-tag { color: var(--accent4); }
-    .type-card h3 { margin: 0 0 8px; font-size: 1rem; }
-    .type-card p  { font-size: 12px; margin: 0 0 12px; color: var(--muted); }
-    .examples {
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
-    .ex-tag {
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--surface2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    /* ── ALGO TABLE ── */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 22px 0;
-      font-size: 12.5px;
-    }
-    thead th {
-      background: var(--surface2);
-      padding: 10px 14px;
-      text-align: left;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-size: 10.5px;
-      letter-spacing: .07em;
-      border-bottom: 1px solid var(--border);
-    }
-    tbody td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      color: #c4c8db;
-    }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover td { background: var(--surface2); }
-    .tag-green  { color: var(--accent);  }
-    .tag-blue   { color: var(--accent2); }
-    .tag-orange { color: var(--accent3); }
-
-    /* ── TOC ── */
-    .toc {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px 26px;
-      margin: 32px 0;
-    }
-    .toc-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .toc ol { padding-left: 18px; }
-    .toc li { margin-bottom: 5px; }
-    .toc a { color: var(--accent2); text-decoration: none; font-size: 13px; }
-    .toc a:hover { color: var(--accent); text-decoration: underline; }
-
-    /* ── FORMULA BOX ── */
-    .formula {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px 22px;
-      text-align: center;
-      font-size: 16px;
-      letter-spacing: .04em;
-      color: var(--accent);
-      margin: 18px 0;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      margin-top: 72px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 11.5px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .container > * {
-      animation: fadeUp .45s ease both;
-    }
-    .container > *:nth-child(2) { animation-delay: .05s; }
-    .container > *:nth-child(3) { animation-delay: .10s; }
-    .container > *:nth-child(4) { animation-delay: .15s; }
-
-    /* inline code */
-    p code, li code {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 12.5px;
-      color: var(--accent3);
-    }
-
-    ul { padding-left: 20px; margin-bottom: 14px; color: #c4c8db; }
-    li { margin-bottom: 5px; font-size: 13px; }
-  </style>
-</head>
-<body>
-<div class="container">
-
-  <!-- Repo bar -->
-  <div class="repo-bar">
-    <span>📁</span>
-    <a href="#">ml-fundamentals</a>
-    <span class="sep">/</span>
-    <strong style="color:var(--text)">supervised-learning</strong>
-    <span class="sep"> · </span>
-    <span>README.html</span>
-  </div>
-
-  <!-- Badges -->
-  <div class="badges">
-    <span class="badge badge-green">✓ Beginner Friendly</span>
-    <span class="badge badge-blue">ML · AI</span>
-    <span class="badge badge-orange">Python 3.9+</span>
-    <span class="badge badge-purple">scikit-learn</span>
-  </div>
-
-  <!-- Title -->
-  <h1 class="main-title">Supervised<br><span>Learning</span></h1>
-  <p class="subtitle">
-    A comprehensive guide to the foundations, workflow, types, and algorithms
-    of supervised machine learning — with code examples.
-  </p>
-
-  <!-- TOC -->
-  <div class="toc">
-    <div class="toc-title">📋 Table of Contents</div>
-    <ol>
-      <li><a href="#what-is">What is Supervised Learning?</a></li>
-      <li><a href="#how-it-works">How It Works</a></li>
-      <li><a href="#steps">Step-by-Step Workflow</a></li>
-      <li><a href="#types">Types of Supervised Learning</a></li>
-      <li><a href="#algorithms">Common Algorithms</a></li>
-      <li><a href="#code">Code Example</a></li>
-      <li><a href="#metrics">Evaluation Metrics</a></li>
-      <li><a href="#pros-cons">Pros & Cons</a></li>
-    </ol>
-  </div>
-
-  <hr/>
-
-  <!-- SECTION 1 -->
-  <h2 id="what-is">
-    <span class="icon green">🤖</span>
-    What is Supervised Learning?
-  </h2>
-
-  <p>
-    <strong>Supervised learning</strong> is a category of machine learning where an algorithm
-    learns to map input data (<code>X</code>) to output labels (<code>y</code>) by training on
-    a <em>labeled dataset</em> — a collection of input-output pairs where the correct answer
-    is already known.
-  </p>
-
-  <p>
-    The term <em>"supervised"</em> comes from the analogy of a teacher supervising a student:
-    the model is guided by labeled examples until it can generalize to new, unseen data.
-  </p>
-
-  <div class="callout green">
-    <strong>🔑 Core Idea</strong>
-    Given a training set of (input, label) pairs, learn a function <code>f(X) → y</code>
-    that generalizes well to new, unseen inputs.
-  </div>
-
-  <div class="formula">
-    f : X → y &nbsp;&nbsp;|&nbsp;&nbsp; minimize Loss(f(X), y)
-  </div>
-
-  <hr/>
-
-  <!-- SECTION 2 -->
-  <h2 id="how-it-works">
-    <span class="icon blue">⚙️</span>
-    How It Works
-  </h2>
-
-  <p>
-    A supervised learning model ingests a dataset where each example has <strong>features</strong>
-    (the inputs, also called predictors or independent variables) and a <strong>label</strong>
-    (the target output). The model is exposed to many examples and adjusts its internal
-    parameters to minimize a <em>loss function</em> — a measure of how wrong its predictions are.
-  </p>
-
-  <p>
-    Once trained, the model can receive brand-new inputs it has never seen and produce
-    predictions based on the patterns it discovered.
-  </p>
-
-  <div class="callout blue">
-    <strong>📌 Example</strong>
-    Training a spam detector: inputs = email text features, labels = "spam" / "not spam".
-    After training, feed it any new email and it predicts the category.
-  </div>
-
-  <hr/>
-
-  <!-- SECTION 3 -->
-  <h2 id="steps">
-    <span class="icon orange">🗂️</span>
-    Step-by-Step Workflow
-  </h2>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <strong>Collect & Prepare Data</strong>
-        <p>Gather a labeled dataset. Clean missing values, remove duplicates, handle outliers, and ensure labels are accurate.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <strong>Feature Engineering</strong>
-        <p>Select, transform, and create relevant input features. Encode categorical variables, normalize numeric ones, and extract meaningful signals.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <strong>Split the Dataset</strong>
-        <p>Divide data into <code>train</code>, <code>validation</code>, and <code>test</code> sets — typically 70 / 15 / 15 or 80 / 10 / 10 — to evaluate generalization.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-body">
-        <strong>Choose & Train a Model</strong>
-        <p>Select an algorithm suited to the task. Fit it on the training set so it learns the mapping from features to labels.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">5</div>
-      <div class="step-body">
-        <strong>Evaluate & Tune</strong>
-        <p>Measure performance using appropriate metrics. Tune hyperparameters using the validation set via grid search or random search.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">6</div>
-      <div class="step-body">
-        <strong>Deploy & Monitor</strong>
-        <p>Deploy the final model to production. Monitor for data drift and retrain periodically to maintain accuracy.</p>
-      </div>
-    </div>
-  </div>
-
-  <hr/>
-
-  <!-- SECTION 4 -->
-  <h2 id="types">
-    <span class="icon purple">🧩</span>
-    Types of Supervised Learning
-  </h2>
-
-  <p>Supervised learning tasks split into two major families based on the nature of the output label:</p>
-
-  <div class="type-grid">
-    <div class="type-card c1">
-      <div class="type-tag">Type 01</div>
-      <h3>Binary Classification</h3>
-      <p>Predict one of exactly two possible classes. The output is a discrete label.</p>
-      <div class="examples">
-        <span class="ex-tag">Spam detection</span>
-        <span class="ex-tag">Fraud detection</span>
-        <span class="ex-tag">Disease diagnosis</span>
-      </div>
-    </div>
-    <div class="type-card c2">
-      <div class="type-tag">Type 02</div>
-      <h3>Multi-class Classification</h3>
-      <p>Predict one label from three or more mutually exclusive categories.</p>
-      <div class="examples">
-        <span class="ex-tag">Handwritten digits</span>
-        <span class="ex-tag">Image recognition</span>
-        <span class="ex-tag">Sentiment (3-class)</span>
-      </div>
-    </div>
-    <div class="type-card c3">
-      <div class="type-tag">Type 03</div>
-      <h3>Regression</h3>
-      <p>Predict a continuous numeric value rather than a discrete category.</p>
-      <div class="examples">
-        <span class="ex-tag">House price</span>
-        <span class="ex-tag">Stock forecast</span>
-        <span class="ex-tag">Temperature</span>
-      </div>
-    </div>
-    <div class="type-card c4">
-      <div class="type-tag">Type 04</div>
-      <h3>Multi-label Classification</h3>
-      <p>Assign multiple non-exclusive labels to a single input simultaneously.</p>
-      <div class="examples">
-        <span class="ex-tag">Image tagging</span>
-        <span class="ex-tag">Document topics</span>
-        <span class="ex-tag">Gene function</span>
-      </div>
-    </div>
-  </div>
-
-  <hr/>
-
-  <!-- SECTION 5 -->
-  <h2 id="algorithms">
-    <span class="icon green">📐</span>
-    Common Algorithms
-  </h2>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Algorithm</th>
-        <th>Task</th>
-        <th>Key Strength</th>
-        <th>Complexity</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Linear Regression</strong></td>
-        <td class="tag-orange">Regression</td>
-        <td>Fast, interpretable baseline</td>
-        <td class="tag-green">Low</td>
-      </tr>
-      <tr>
-        <td><strong>Logistic Regression</strong></td>
-        <td class="tag-blue">Classification</td>
-        <td>Probabilistic output, fast</td>
-        <td class="tag-green">Low</td>
-      </tr>
-      <tr>
-        <td><strong>Decision Tree</strong></td>
-        <td class="tag-blue">Both</td>
-        <td>Highly interpretable, no scaling needed</td>
-        <td class="tag-green">Low</td>
-      </tr>
-      <tr>
-        <td><strong>Random Forest</strong></td>
-        <td class="tag-blue">Both</td>
-        <td>Robust, handles noise well</td>
-        <td class="tag-orange">Medium</td>
-      </tr>
-      <tr>
-        <td><strong>SVM</strong></td>
-        <td class="tag-blue">Both</td>
-        <td>Strong on high-dim data</td>
-        <td class="tag-orange">Medium</td>
-      </tr>
-      <tr>
-        <td><strong>k-Nearest Neighbors</strong></td>
-        <td class="tag-blue">Both</td>
-        <td>Simple, no training phase</td>
-        <td class="tag-green">Low</td>
-      </tr>
-      <tr>
-        <td><strong>Gradient Boosting (XGBoost)</strong></td>
-        <td class="tag-blue">Both</td>
-        <td>State-of-the-art on tabular data</td>
-        <td style="color:var(--accent4)">High</td>
-      </tr>
-      <tr>
-        <td><strong>Neural Networks</strong></td>
-        <td class="tag-blue">Both</td>
-        <td>Universal approximator, scales with data</td>
-        <td style="color:var(--accent4)">Very High</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <hr/>
-
-  <!-- SECTION 6 -->
-  <h2 id="code">
-    <span class="icon blue">💻</span>
-    Code Example
-  </h2>
-
-  <p>A complete end-to-end supervised learning workflow using <code>scikit-learn</code>:</p>
-
-  <pre><code><span class="cmt"># ── Supervised Learning: Classification Example ──────────────────</span>
-<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> <span class="fn">load_iris</span>
-<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> <span class="fn">train_test_split</span>
-<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> <span class="cls">StandardScaler</span>
-<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> <span class="cls">RandomForestClassifier</span>
-<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> <span class="fn">accuracy_score</span>, <span class="fn">classification_report</span>
-
-<span class="cmt"># Step 1 — Load dataset</span>
-data = <span class="fn">load_iris</span>()
-X, y = data.data, data.target
-
-<span class="cmt"># Step 2 — Train / Test split (80 / 20)</span>
-X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
-    X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>
-)
-
-<span class="cmt"># Step 3 — Feature scaling</span>
-scaler = <span class="cls">StandardScaler</span>()
-X_train = scaler.<span class="fn">fit_transform</span>(X_train)
-X_test  = scaler.<span class="fn">transform</span>(X_test)
-
-<span class="cmt"># Step 4 — Train model</span>
-model = <span class="cls">RandomForestClassifier</span>(n_estimators=<span class="num">100</span>, random_state=<span class="num">42</span>)
-model.<span class="fn">fit</span>(X_train, y_train)
-
-<span class="cmt"># Step 5 — Evaluate</span>
-y_pred = model.<span class="fn">predict</span>(X_test)
-<span class="fn">print</span>(<span class="str">f"Accuracy: {accuracy_score(y_test, y_pred):.4f}"</span>)
-<span class="fn">print</span>(<span class="fn">classification_report</span>(y_test, y_pred, target_names=data.target_names))
-</code></pre>
-
-  <hr/>
-
-  <!-- SECTION 7 -->
-  <h2 id="metrics">
-    <span class="icon orange">📊</span>
-    Evaluation Metrics
-  </h2>
-
-  <h3>Classification Metrics</h3>
-  <ul>
-    <li><strong>Accuracy</strong> — Fraction of correct predictions. Best for balanced classes.</li>
-    <li><strong>Precision</strong> — Of predicted positives, how many are truly positive?</li>
-    <li><strong>Recall (Sensitivity)</strong> — Of actual positives, how many were caught?</li>
-    <li><strong>F1-Score</strong> — Harmonic mean of precision and recall.</li>
-    <li><strong>ROC-AUC</strong> — Area under the Receiver Operating Characteristic curve.</li>
-    <li><strong>Confusion Matrix</strong> — Full breakdown of TP, FP, TN, FN.</li>
-  </ul>
-
-  <h3>Regression Metrics</h3>
-  <ul>
-    <li><strong>MAE</strong> — Mean Absolute Error. Robust to outliers.</li>
-    <li><strong>MSE / RMSE</strong> — Mean / Root Mean Squared Error. Penalizes large errors.</li>
-    <li><strong>R² (R-squared)</strong> — Proportion of variance explained by the model.</li>
-    <li><strong>MAPE</strong> — Mean Absolute Percentage Error. Scale-independent.</li>
-  </ul>
-
-  <div class="callout orange">
-    <strong>⚠️ Choosing the Right Metric</strong>
-    Never rely solely on accuracy for imbalanced datasets. Prefer F1-Score, ROC-AUC,
-    or precision-recall curves when one class is much rarer than the other.
-  </div>
-
-  <hr/>
-
-  <!-- SECTION 8 -->
-  <h2 id="pros-cons">
-    <span class="icon purple">⚖️</span>
-    Pros &amp; Cons
-  </h2>
-
-  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px;">
-    <div class="callout green" style="margin:0">
-      <strong>✅ Advantages</strong>
-      <ul style="margin:8px 0 0; padding-left:16px;">
-        <li>Clear objective and measurable performance</li>
-        <li>Wide variety of well-understood algorithms</li>
-        <li>Strong theoretical foundations</li>
-        <li>Works well when labeled data is available</li>
-        <li>Interpretable models exist (e.g., linear, tree-based)</li>
-      </ul>
-    </div>
-    <div class="callout purple" style="margin:0">
-      <strong>❌ Limitations</strong>
-      <ul style="margin:8px 0 0; padding-left:16px;">
-        <li>Requires large amounts of <em>labeled</em> data</li>
-        <li>Labeling is expensive and time-consuming</li>
-        <li>May overfit with small datasets</li>
-        <li>Struggles with out-of-distribution inputs</li>
-        <li>Label quality directly affects model quality</li>
-      </ul>
-    </div>
-  </div>
-
-  <hr style="margin-top:48px"/>
-
-  <footer>
-    <span>📄 supervised-learning/README.html</span>
-    <span>Built with scikit-learn · Python 3.9+</span>
-    <span>License: MIT</span>
-  </footer>
+<!-- Animated skill progress bars -->
+<img src="https://skillicons.dev/icons?i=python,tensorflow,pytorch,sklearn,numpy,pandas,matplotlib,jupyter&theme=dark" />
 
 </div>
-</body>
-</html>
+
+---
+
+## ✦ What is Supervised Learning?
+
+<img align="right" src="https://readme-typing-svg.demolab.com?font=Courier+Prime&size=12&pause=9999&color=F5C842&background=1A0A0000&width=280&height=120&lines=INPUT+→+[MODEL]+→+OUTPUT%0ALabels+guide+the+learning%0AMinimize+Loss+→+Generalize" alt="formula"/>
+
+> **Supervised Learning** is a branch of Machine Learning where an algorithm learns a mapping function **f(X) → Y** from a **labeled training dataset** — pairs of inputs **X** and known outputs **Y**. The model is trained to minimize the difference between its predictions and the true labels, then generalizes to unseen data.
+
+The word *"supervised"* comes from the idea of a **teacher** providing the correct answers during training. The algorithm adjusts itself until its predictions align with those answers.
+
+**Two core problem types:**
+
+```
+ Classification                   Regression
+ ─────────────────                ─────────────────────
+ X → discrete class               X → continuous value
+ "Is this email spam?"            "What will the price be?"
+ "Cat or Dog?"                    "How many units will sell?"
+ Output: {0, 1, 2 ...}           Output: ℝ (any real number)
+```
+
+---
+
+## ✦ The Learning Pipeline
+
+<div align="center">
+
+```mermaid
+flowchart LR
+    A([🗂 Labeled\nDataset]) -->|Split| B([✂ Train / Val\n/ Test])
+    B --> C([🔧 Feature\nEngineering])
+    C --> D([🧠 Choose\nAlgorithm])
+    D --> E([⚙ Train\nModel])
+    E --> F([📉 Compute\nLoss])
+    F -->|Gradient| G([🔄 Update\nWeights])
+    G --> E
+    E --> H([📊 Evaluate\nMetrics])
+    H --> I{Good\nEnough?}
+    I -- No --> J([🔩 Tune\nHyperparams])
+    J --> D
+    I -- Yes --> K([🚀 Deploy])
+
+    style A fill:#3d1f00,color:#f5c842,stroke:#c8860a,stroke-width:2px
+    style B fill:#3d1f00,color:#f5c842,stroke:#c8860a,stroke-width:2px
+    style C fill:#3d1f00,color:#f5c842,stroke:#c8860a,stroke-width:2px
+    style D fill:#3d1f00,color:#f5c842,stroke:#c8860a,stroke-width:2px
+    style E fill:#5a2d00,color:#ffd700,stroke:#ffd700,stroke-width:2px
+    style F fill:#3d1f00,color:#f5c842,stroke:#c8860a,stroke-width:2px
+    style G fill:#3d1f00,color:#f5c842,stroke:#c8860a,stroke-width:2px
+    style H fill:#3d1f00,color:#f5c842,stroke:#c8860a,stroke-width:2px
+    style I fill:#7c4a00,color:#ffd700,stroke:#ffd700,stroke-width:3px
+    style J fill:#4a1500,color:#ff9955,stroke:#ff7722,stroke-width:2px
+    style K fill:#1a3a00,color:#88ff66,stroke:#44cc22,stroke-width:2px
+```
+
+</div>
+
+---
+
+## ✦ Core Algorithms
+
+<div align="center">
+
+<!-- Animated twinkling skill-tier table -->
+
+| Algorithm | Type | Best For | Complexity |
+|-----------|------|----------|------------|
+| 📏 **Linear Regression** | Regression | Continuous output, linear relationships | ⭐ |
+| 🔰 **Logistic Regression** | Classification | Binary & multiclass, probabilistic output | ⭐ |
+| 🌳 **Decision Tree** | Both | Interpretable rules, non-linear data | ⭐⭐ |
+| 🌲 **Random Forest** | Both | High accuracy, feature importance | ⭐⭐⭐ |
+| ⚡ **Gradient Boosting (XGBoost)** | Both | Tabular data champion, Kaggle winner | ⭐⭐⭐ |
+| 📍 **K-Nearest Neighbors** | Both | Simple baseline, instance-based | ⭐⭐ |
+| 🧭 **Support Vector Machine** | Both | High-dimensional, margin maximization | ⭐⭐⭐ |
+| 🧠 **Neural Network (DNN)** | Both | Complex patterns, large datasets | ⭐⭐⭐⭐⭐ |
+| 📈 **Naive Bayes** | Classification | Text classification, NLP | ⭐ |
+
+</div>
+
+---
+
+## ✦ Step-by-Step Breakdown
+
+### 1. Data Collection & Splitting
+
+<img src="https://img.shields.io/badge/PHASE_01-DATA-f5c842?style=flat-square&labelColor=3d1f00&logo=databricks&logoColor=f5c842"/>
+
+Collect labeled examples (X, y) and divide them into three non-overlapping sets:
+
+```python
+from sklearn.model_selection import train_test_split
+
+# 70% train | 15% validation | 15% test — stratified for classification
+X_temp, X_test, y_temp, y_test = train_test_split(
+    X, y, test_size=0.15, random_state=42, stratify=y)
+
+X_train, X_val, y_train, y_val = train_test_split(
+    X_temp, y_temp, test_size=0.15, random_state=42, stratify=y_temp)
+
+print(f"Train: {X_train.shape} | Val: {X_val.shape} | Test: {X_test.shape}")
+```
+
+| Set | Purpose | Typical Size |
+|-----|---------|-------------|
+| **Train** | Model learns weights from this | 70% |
+| **Validation** | Tune hyperparameters, early stopping | 15% |
+| **Test** | Final unbiased performance estimate | 15% |
+
+> ⚠️ **Golden Rule:** Never touch the test set until final evaluation.
+
+---
+
+### 2. Feature Engineering
+
+<img src="https://img.shields.io/badge/PHASE_02-FEATURES-f5c842?style=flat-square&labelColor=3d1f00&logo=apachespark&logoColor=f5c842"/>
+
+Transform raw data into informative representations:
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+
+# Scaling — critical for distance-based models & neural networks
+scaler  = StandardScaler()
+X_train = scaler.fit_transform(X_train)   # fit ONLY on train!
+X_val   = scaler.transform(X_val)
+X_test  = scaler.transform(X_test)
+
+# Interaction features
+df["age_income"]    = df["age"] * df["income"]
+df["income_sq"]     = df["income"] ** 2
+
+# One-hot encode categoricals
+df = pd.get_dummies(df, columns=["city","category"], drop_first=False)
+```
+
+**Common Transformations:**
+- 🔢 Normalization / Standardization
+- 🏷️ Label & One-Hot Encoding
+- 📐 Polynomial & Interaction features
+- 🪣 Binning continuous variables
+- 🔍 PCA / dimensionality reduction
+
+---
+
+### 3. Model Selection & Training
+
+<img src="https://img.shields.io/badge/PHASE_03-TRAINING-f5c842?style=flat-square&labelColor=3d1f00&logo=tensorflow&logoColor=f5c842"/>
+
+```python
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.svm import SVC
+import xgboost as xgb
+
+# Option A — Random Forest
+rf = RandomForestClassifier(n_estimators=300, max_depth=10,
+                             random_state=42, n_jobs=-1)
+rf.fit(X_train, y_train)
+
+# Option B — XGBoost (state-of-the-art for tabular)
+xgb_model = xgb.XGBClassifier(
+    n_estimators=500, learning_rate=0.05,
+    max_depth=6, subsample=0.8,
+    colsample_bytree=0.8, use_label_encoder=False,
+    eval_metric="logloss", random_state=42
+)
+xgb_model.fit(X_train, y_train,
+              eval_set=[(X_val, y_val)],
+              early_stopping_rounds=30,
+              verbose=False)
+
+# Option C — Deep Neural Network
+import tensorflow as tf
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(256, activation="relu", input_shape=(X_train.shape[1],)),
+    tf.keras.layers.BatchNormalization(),
+    tf.keras.layers.Dropout(0.3),
+    tf.keras.layers.Dense(128, activation="relu"),
+    tf.keras.layers.Dropout(0.2),
+    tf.keras.layers.Dense(1, activation="sigmoid"),   # binary
+])
+model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+model.fit(X_train, y_train, validation_data=(X_val, y_val),
+          epochs=100, batch_size=32,
+          callbacks=[tf.keras.callbacks.EarlyStopping(patience=10)])
+```
+
+---
+
+### 4. Loss Functions
+
+<img src="https://img.shields.io/badge/PHASE_04-LOSS-f5c842?style=flat-square&labelColor=3d1f00&logo=pytorch&logoColor=f5c842"/>
+
+The loss function measures how wrong the model is. Training minimizes it.
+
+```
+Classification:
+  Binary Cross-Entropy  = -[y·log(ŷ) + (1-y)·log(1-ŷ)]
+  Categorical CE        = -Σ yᵢ · log(ŷᵢ)
+  Focal Loss            = -αₜ(1-pₜ)ᵞ log(pₜ)   ← imbalanced datasets
+
+Regression:
+  MSE   = (1/n) Σ (y - ŷ)²          ← penalizes large errors heavily
+  MAE   = (1/n) Σ |y - ŷ|           ← robust to outliers
+  Huber = blend of MSE + MAE         ← best of both worlds
+```
+
+| Problem | Recommended Loss |
+|---------|-----------------|
+| Binary Classification | Binary Cross-Entropy |
+| Multi-class | Categorical Cross-Entropy |
+| Regression | MSE (normal) / MAE (outliers) |
+| Imbalanced | Focal Loss |
+
+---
+
+### 5. Evaluation Metrics
+
+<img src="https://img.shields.io/badge/PHASE_05-EVALUATION-f5c842?style=flat-square&labelColor=3d1f00&logo=googlecolab&logoColor=f5c842"/>
+
+```python
+from sklearn.metrics import (
+    accuracy_score, f1_score, roc_auc_score,
+    classification_report, confusion_matrix, mean_squared_error
+)
+
+y_pred = model.predict(X_test)
+
+# Classification
+print(f"Accuracy  : {accuracy_score(y_test, y_pred):.4f}")
+print(f"F1 Score  : {f1_score(y_test, y_pred, average='weighted'):.4f}")
+print(f"ROC-AUC   : {roc_auc_score(y_test, y_pred_proba):.4f}")
+print(classification_report(y_test, y_pred))
+
+# Regression
+mse  = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+print(f"RMSE: {rmse:.4f}")
+```
+
+**Metric Cheatsheet:**
+
+| Metric | Formula | Use When |
+|--------|---------|---------|
+| **Accuracy** | TP+TN / Total | Balanced classes |
+| **Precision** | TP / (TP+FP) | False positives are costly |
+| **Recall** | TP / (TP+FN) | False negatives are costly |
+| **F1 Score** | 2·P·R / (P+R) | Imbalanced classes |
+| **ROC-AUC** | Area under ROC | Probability ranking quality |
+| **MCC** | Balanced even if imbalanced | Fraud, medical diagnosis |
+
+---
+
+### 6. Hyperparameter Tuning
+
+<img src="https://img.shields.io/badge/PHASE_06-TUNING-f5c842?style=flat-square&labelColor=3d1f00&logo=optuna&logoColor=f5c842"/>
+
+```python
+from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
+import optuna
+
+# Method 1 — Grid Search (exhaustive)
+param_grid = {
+    "n_estimators": [100, 300, 500],
+    "max_depth":    [5, 10, 20, None],
+    "min_samples_split": [2, 5, 10],
+}
+gs = GridSearchCV(RandomForestClassifier(), param_grid,
+                  cv=5, scoring="f1", n_jobs=-1, verbose=1)
+gs.fit(X_train, y_train)
+print("Best params:", gs.best_params_)
+
+# Method 2 — Optuna (Bayesian — much faster)
+def objective(trial):
+    n_est = trial.suggest_int("n_estimators", 100, 1000)
+    depth = trial.suggest_int("max_depth", 3, 20)
+    lr    = trial.suggest_float("learning_rate", 1e-4, 0.3, log=True)
+    model = xgb.XGBClassifier(n_estimators=n_est, max_depth=depth,
+                               learning_rate=lr, random_state=42)
+    model.fit(X_train, y_train)
+    return f1_score(y_val, model.predict(X_val))
+
+study = optuna.create_study(direction="maximize")
+study.optimize(objective, n_trials=100)
+print("Best:", study.best_params)
+```
+
+---
+
+### 7. Overfitting & Regularization
+
+<img src="https://img.shields.io/badge/PHASE_07-REGULARIZATION-f5c842?style=flat-square&labelColor=3d1f00&logo=keras&logoColor=f5c842"/>
+
+```
+Underfitting        Just Right         Overfitting
+─────────────       ───────────        ───────────
+High train loss     Low train loss     Very low train loss
+High val loss       Low val loss       Very high val loss
+Model too simple    ✓ Generalized!     Model memorized train
+```
+
+**Fixes for overfitting:**
+
+```python
+# L1 / L2 regularization
+from tensorflow.keras import regularizers
+layers.Dense(128, kernel_regularizer=regularizers.l2(0.001))
+
+# Dropout — randomly zero neurons during training
+layers.Dropout(0.3)
+
+# Early stopping — halt when val loss stops improving
+callbacks.EarlyStopping(monitor="val_loss", patience=10,
+                        restore_best_weights=True)
+
+# Cross-validation — more robust generalization estimate
+from sklearn.model_selection import StratifiedKFold
+skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+for fold, (tr_idx, val_idx) in enumerate(skf.split(X, y)):
+    ...
+```
+
+---
+
+### 8. Deploy
+
+<img src="https://img.shields.io/badge/PHASE_08-DEPLOY-f5c842?style=flat-square&labelColor=3d1f00&logo=docker&logoColor=f5c842"/>
+
+```python
+# Save model
+import joblib
+joblib.dump(rf, "models/random_forest.pkl")      # sklearn
+model.save("models/dnn_model.keras")              # keras
+
+# Load & serve
+loaded_model = joblib.load("models/random_forest.pkl")
+prediction   = loaded_model.predict(new_data)
+
+# FastAPI serving endpoint
+from fastapi import FastAPI
+import numpy as np, joblib
+
+app   = FastAPI()
+model = joblib.load("models/random_forest.pkl")
+
+@app.post("/predict")
+def predict(features: list[float]):
+    X   = np.array(features).reshape(1, -1)
+    X_s = scaler.transform(X)
+    return {"prediction": int(model.predict(X_s)[0]),
+            "probability": float(model.predict_proba(X_s)[0][1])}
+```
+
+---
+
+## ✦ Algorithm Comparison
+
+<div align="center">
+
+```mermaid
+quadrantChart
+    title Algorithm Selection Guide
+    x-axis Low Interpretability --> High Interpretability
+    y-axis Low Accuracy --> High Accuracy
+    quadrant-1 Use with Caution
+    quadrant-2 Production Ready
+    quadrant-3 Only for Baselines
+    quadrant-4 Research & Explore
+    Neural Network: [0.1, 0.95]
+    XGBoost: [0.35, 0.92]
+    Random Forest: [0.4, 0.88]
+    SVM: [0.3, 0.82]
+    Decision Tree: [0.85, 0.72]
+    KNN: [0.7, 0.68]
+    Logistic Regression: [0.9, 0.75]
+    Naive Bayes: [0.88, 0.62]
+```
+
+</div>
+
+---
+
+## ✦ Project Structure
+
+```
+📦 supervised-learning/
+├── 📁 data/
+│   ├── 📄 raw/               ← original datasets
+│   └── 📄 processed/         ← cleaned, engineered features
+├── 📁 notebooks/
+│   ├── 📓 01_eda.ipynb        ← exploratory analysis
+│   ├── 📓 02_features.ipynb   ← feature engineering
+│   └── 📓 03_modeling.ipynb   ← train & evaluate
+├── 📁 src/
+│   ├── 📄 preprocess.py       ← data pipeline
+│   ├── 📄 model.py            ← model architectures
+│   ├── 📄 train.py            ← training loop
+│   ├── 📄 evaluate.py         ← metrics & plots
+│   └── 📄 predict.py          ← inference
+├── 📁 models/                 ← saved .pkl / .keras files
+├── 📁 outputs/                ← plots, logs, reports
+├── 📄 requirements.txt
+└── 📄 README.md
+```
+
+---
+
+## ✦ Quickstart
+
+```bash
+# Clone
+git clone https://github.com/yourusername/supervised-learning.git
+cd supervised-learning
+
+# Install
+pip install -r requirements.txt
+
+# Train
+python src/train.py --model xgboost --epochs 200 --cv 5
+
+# Evaluate
+python src/evaluate.py --model models/xgboost_best.pkl
+
+# Serve
+uvicorn src.serve:app --reload --port 8000
+```
+
+---
+
+## ✦ Resources
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| 📖 ESL Book | Elements of Statistical Learning | [web.stanford.edu](https://web.stanford.edu/~hastie/ElemStatLearn/) |
+| 🎓 Andrew Ng ML | Classic foundational course | [coursera.org](https://www.coursera.org/learn/machine-learning) |
+| 🔬 Scikit-Learn | Official documentation & examples | [scikit-learn.org](https://scikit-learn.org/) |
+| ⚡ XGBoost Docs | Gradient boosting deep dive | [xgboost.readthedocs.io](https://xgboost.readthedocs.io/) |
+| 🏆 Kaggle | Real datasets & competitions | [kaggle.com](https://www.kaggle.com/) |
+| 🤗 Papers With Code | SOTA benchmarks | [paperswithcode.com](https://paperswithcode.com/) |
+
+---
+
+## ✦ Contributing
+
+```
+1.  Fork → 🍴  github.com/yourusername/supervised-learning
+2.  Branch →   git checkout -b feat/your-algorithm
+3.  Code →     implement + document + test
+4.  Commit →   git commit -m "feat: add CatBoost baseline"
+5.  PR →       open a pull request with benchmark results
+```
+
+---
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Playfair+Display&weight=700&size=18&pause=3000&color=F5C842&background=1A0A0000&center=true&vCenter=true&width=600&lines=✦+If+this+helped+you%2C+leave+a+⭐+✦" alt="star prompt"/>
+
+[![Stars](https://img.shields.io/github/stars/yourusername/supervised-learning?style=flat-square&color=f5c842&labelColor=3d1f00&logo=github&logoColor=f5c842)](https://github.com/yourusername/supervised-learning)
+[![Forks](https://img.shields.io/github/forks/yourusername/supervised-learning?style=flat-square&color=f5c842&labelColor=3d1f00&logo=git&logoColor=f5c842)](https://github.com/yourusername/supervised-learning)
+
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:1a0a00,40:3d1f00,80:7c4a00,100:c8860a&height=120&section=footer&text=Learn.%20Train.%20Predict.&fontSize=28&fontColor=ffd700&fontAlignY=55&animation=twinkling" width="100%"/>
+
+*Crafted with* `📐 math` *+* `☕ coffee` *+* `🔥 gradient descent`
+
+</div>
